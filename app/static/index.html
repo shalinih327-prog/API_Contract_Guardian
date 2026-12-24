@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API Contract Guardian</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+    <header>
+    <h1>API Contract Guardian</h1>
+    <p>API Schema Drift & Breaking Change Detection</p>
+
+    <button id="theme-toggle">🌙 Dark Mode</button>
+</header>
+
+    <main>
+
+        <section>
+            <h2>Dashboard Overview</h2>
+
+            <div>
+                <h3>Total Comparisons</h3>
+                <p id="total-comparisons">0</p>
+            </div>
+
+            <div>
+                <h3>Breaking Changes</h3>
+                <p id="breaking-changes">0</p>
+            </div>
+
+            <div>
+                <h3>Compatible Comparisons</h3>
+                <p id="compatible-comparisons">0</p>
+            </div>
+            
+            <div>
+    <h3>Overall Compatibility</h3>
+    <p id="compatibility-percentage">0%</p>
+</div>
+            
+<!-- Comparison Statistics Chart -->
+<div class="comparison-chart">
+
+    <h2>Comparison Statistics</h2>
+
+    <div class="chart-item">
+        <p>Breaking Comparisons</p>
+        <div class="chart-bar">
+            <div id="breaking-chart-bar" class="breaking-chart"></div>
+        </div>
+        <span id="breaking-chart-value">0</span>
+    </div>
+
+    <div class="chart-item">
+        <p>Compatible Comparisons</p>
+        <div class="chart-bar">
+            <div id="compatible-chart-bar" class="compatible-chart"></div>
+        </div>
+        <span id="compatible-chart-value">0</span>
+    </div>
+
+    <!-- Chart Legend -->
+    <div class="chart-legend">
+
+        <span>
+            <span class="legend-color breaking-legend"></span>
+            Breaking Comparisons
+        </span>
+
+        <span>
+            <span class="legend-color compatible-legend"></span>
+            Compatible Comparisons
+        </span>
+
+    </div>
+
+</div>
+
+        </section>
+
+        <section>
+            <div class="history-header">
+    <h2>Recent Comparison History</h2>
+    <button onclick="loadDashboard()">Refresh Dashboard</button>
+</div>
+
+<div class="history-controls">
+
+    <div class="search-container">
+        <input
+            type="text"
+            id="history-search"
+            placeholder="Search by ID, version or status..."
+        >
+    </div>
+
+    <div class="sort-container">
+        <label for="history-sort">Sort By:</label>
+
+        <select id="history-sort">
+            <option value="newest">Newest First</option>
+            <option value="oldest">Oldest First</option>
+            <option value="breaking">Breaking Changes First</option>
+            <option value="compatible">Compatible First</option>
+        </select>
+    </div>
+
+</div>
+
+            <table border="1">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Old Version</th>
+                        <th>New Version</th>
+                        <th>Status</th>
+                        <th>Date</th>
+                    </tr>
+                </thead>
+
+                <tbody id="history-table">
+                </tbody>
+            </table>
+            <p id="no-search-results" style="display: none;">
+    No matching comparisons found.
+</p>
+
+<p id="records-info">
+    Showing 0 comparisons
+</p>
+
+<p id="last-updated">
+    Last Updated: Not yet updated
+</p>
+
+<div id="pagination" class="pagination">
+    <button id="previous-page" disabled>Previous</button>
+    <span id="page-info">Page 1</span>
+    <button id="next-page">Next</button>
+</div>
+
+<div id="comparison-details" style="display: none;">
+    <h2>Comparison Details</h2>
+    <p id="selected-record-message"></p>
+    <button id="close-details">Close Details</button>
+    <button id="download-report">Download Report</button>
+    <button id="download-pdf">Download PDF</button>
+    <div id="details-content"></div>
+</div>
+
+        </section>
+
+    </main>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>

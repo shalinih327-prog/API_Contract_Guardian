@@ -1,0 +1,17 @@
+{
+  "version": "1.0",
+  "title": "User API",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "integer"
+    },
+    "name": {
+      "type": "string"
+    },
+    "email": {
+      "type": "string"
+    }
+  },
+  "required": ["id", "name", "email"]
+}
