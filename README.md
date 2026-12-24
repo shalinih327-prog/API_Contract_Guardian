@@ -132,3 +132,14 @@ The schema comparator currently has 9 automated tests, all of which passed durin
 ## Author
 
 MCA Graduate | Python & Software Development
+
+## Application Screenshots
+
+### Dashboard - Light Mode
+![Dashboard Light Mode](screenshots/dashboard-light.png)
+
+### Dashboard - Dark Mode
+![Dashboard Dark Mode](screenshots/dashboard-dark.png)
+
+### API Comparison Details
+![Comparison Details](screenshots/comparison-details.png)
